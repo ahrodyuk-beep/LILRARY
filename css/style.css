@@ -1,0 +1,556 @@
+@import url("https://fonts.googleapis.com/css2?family=Kelly+Slab&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #382142;
+  --violet: #725d7c;
+  --green: #616e53;
+  --topbar-height: 58px;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Kelly Slab", Georgia, serif;
+  color: #eae3ec;
+  background: var(--primary);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.library-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--primary);
+}
+
+.topbar {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  height: var(--topbar-height);
+  grid-template-columns: 160px minmax(0, 1fr) 160px;
+  align-items: center;
+  background: #382142;
+  border-bottom: 1px solid rgba(114, 93, 124, 0.42);
+  box-shadow: 0 5px 12px rgba(18, 8, 25, 0.16);
+}
+
+.topbar__side {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar__side--left {
+  justify-content: flex-start;
+  padding-left: 22px;
+}
+
+.topbar__side--right {
+  justify-content: flex-end;
+  padding-right: 22px;
+}
+
+.topbar__icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  color: var(--violet);
+  opacity: 0.78;
+}
+
+.topbar__icon img {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+  filter: sepia(25%) saturate(70%) hue-rotate(230deg);
+}
+
+.topbar__icon--profile {
+  width: 34px;
+  height: 34px;
+  margin-left: 4px;
+  border: 1px solid rgba(114, 93, 124, 0.7);
+  border-radius: 50%;
+}
+
+.topbar__icon--profile img {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+}
+
+.brand {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-self: center;
+  gap: 8px;
+  color: var(--violet);
+  font-family: "Kelly Slab", Georgia, serif;
+  font-size: 18px;
+  letter-spacing: 0.03em;
+}
+
+.brand img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  opacity: 0.72;
+  filter: sepia(15%) saturate(55%) hue-rotate(220deg);
+}
+
+.folders {
+  position: relative;
+  z-index: 10;
+  height: 800px;
+  margin-top: 0;
+  overflow: visible;
+}
+
+.folders__banner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  height: 185px;
+  background:
+    linear-gradient(180deg, rgba(56, 33, 66, 0.18), rgba(56, 33, 66, 0.04)),
+    url("../img/background.png") center 44% / cover no-repeat;
+}
+
+.folder-tabs {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  height: 800px;
+}
+
+.folder-insert {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 5px rgba(24, 13, 30, 0.16));
+}
+
+.folder-insert--branches-catalog {
+  z-index: 15;
+  top: 75px;
+  right: 27%;
+  width: 310px;
+  height: 105px;
+  transform: rotate(-2deg);
+}
+
+.folder-insert--catalog-events {
+  z-index: 25;
+  top: 78px;
+  left: 24%;
+  width: 300px;
+  height: 100px;
+  transform: rotate(2deg);
+}
+
+.folder-insert--events-main {
+  z-index: 35;
+  top: 82px;
+  right: 7%;
+  width: 280px;
+  height: 92px;
+  transform: rotate(-1deg);
+}
+
+.folder-tab {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 800px;
+  overflow: visible;
+  filter: drop-shadow(0 -3px 6px rgba(15, 7, 20, 0.38));
+  transition: top 0.35s ease, transform 0.25s ease;
+  font-family: "Kelly Slab", Georgia, serif;
+  font-size: 15px;
+  line-height: 1.1;
+  color: rgba(244, 239, 245, 0.92);
+  white-space: nowrap;
+  text-shadow: 0 1px 1px rgba(32, 18, 38, 0.12);
+}
+
+.folder-tab__label {
+  position: absolute;
+  display: flex;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  top: -46px;
+  z-index: 1;
+  background: transparent !important;
+  box-shadow: none;
+  outline: none;
+}
+
+.folder-tab__label,
+.folder-tab__text {
+  cursor: pointer;
+}
+
+.folder-tab__label svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: visible;
+}
+
+.folder-tab__text {
+  position: relative;
+  display: inline-block;
+  z-index: 2;
+  line-height: 1;
+  transition: transform 0.22s ease;
+}
+
+.folder-tab__text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.folder-tab:not(.is-active) .folder-tab__label:hover .folder-tab__text,
+.folder-tab:not(.is-active) .folder-tab__label:focus-visible .folder-tab__text {
+  transform: scale(0.94);
+}
+
+.folder-tab:not(.is-active) .folder-tab__label:hover .folder-tab__text::after,
+.folder-tab:not(.is-active) .folder-tab__label:focus-visible .folder-tab__text::after {
+  transform: scaleX(1);
+}
+
+.folder-tab__content {
+  position: absolute;
+  top: 64px;
+  right: 24px;
+  left: 24px;
+  z-index: 2;
+  color: #eee9ef;
+  text-shadow: none;
+  white-space: normal;
+}
+
+.folder-tab__content[hidden] {
+  display: none;
+}
+
+.folder-tab__content h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.folder-tab__content p {
+  margin: 0;
+  opacity: 0.82;
+}
+
+.folder-tab--catalog {
+  z-index: 20;
+  top: 112px;
+  background: #382142;
+}
+
+.folder-tab--catalog .folder-tab__label {
+  left: 1.5%;
+  width: 245px;
+}
+
+.folder-tab--catalog .folder-tab__label path {
+  fill: #382142;
+}
+
+.folder-tab--main {
+  z-index: 40;
+  top: 146px;
+  background: var(--primary);
+}
+
+.folder-tab--main .folder-tab__label {
+  left: 18%;
+  width: 260px;
+}
+
+.folder-tab--main .folder-tab__label path {
+  fill: var(--primary);
+}
+
+.folder-tab--events {
+  z-index: 30;
+  top: 129px;
+  background: #78805a;
+}
+
+.folder-tab--events .folder-tab__label {
+  right: 25%;
+  width: 220px;
+}
+
+.folder-tab--events .folder-tab__label path {
+  fill: #78805a;
+}
+
+.folder-tab--branches {
+  z-index: 10;
+  top: 95px;
+  background: #b1a5b7;
+  color: #4b3b50;
+}
+
+.folder-tab--branches .folder-tab__label {
+  right: 1.5%;
+  width: 230px;
+}
+
+.folder-tab--branches .folder-tab__label path {
+  fill: #b1a5b7;
+}
+
+.content {
+  position: relative;
+  z-index: 60;
+  min-height: 0;
+  background: var(--primary);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --topbar-height: 54px;
+  }
+
+  .topbar {
+    grid-template-columns: 112px minmax(0, 1fr) 112px;
+  }
+
+  .topbar__side {
+    gap: 8px;
+  }
+
+  .topbar__side--left {
+    padding-left: 12px;
+  }
+
+  .topbar__side--right {
+    padding-right: 12px;
+  }
+
+  .topbar__icon {
+    width: 24px;
+  }
+
+  .brand {
+    font-size: 15px;
+  }
+
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .folders {
+    height: 800px;
+  }
+
+  .folders__banner {
+    height: 150px;
+  }
+
+  .folder-tabs {
+    height: 800px;
+  }
+
+  .folder-tab {
+    font-size: 13px;
+    height: 800px;
+  }
+
+  .folder-insert--branches-catalog {
+    top: 72px;
+    right: 20%;
+    width: 230px;
+  }
+
+  .folder-insert--catalog-events {
+    top: 75px;
+    left: 18%;
+    width: 220px;
+  }
+
+  .folder-insert--events-main {
+    top: 79px;
+    right: 3%;
+    width: 210px;
+  }
+
+  .folder-tab--catalog {
+    top: 112px;
+  }
+
+  .folder-tab--catalog .folder-tab__label {
+    width: 190px;
+  }
+
+  .folder-tab--main {
+    top: 146px;
+  }
+
+  .folder-tab--main .folder-tab__label {
+    left: 14%;
+    width: 210px;
+  }
+
+  .folder-tab--events {
+    top: 129px;
+  }
+
+  .folder-tab--events .folder-tab__label {
+    right: 19%;
+    width: 180px;
+  }
+
+  .folder-tab--branches {
+    top: 95px;
+  }
+
+  .folder-tab--branches .folder-tab__label {
+    width: 190px;
+  }
+
+  .content {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    grid-template-columns: 88px minmax(0, 1fr) 88px;
+  }
+
+  .topbar__side {
+    gap: 4px;
+  }
+
+  .topbar__icon--profile,
+  .topbar__icon:nth-child(2) {
+    display: none;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .folders {
+    height: 800px;
+  }
+
+  .folders__banner {
+    height: 140px;
+  }
+
+  .folder-tabs {
+    height: 800px;
+  }
+
+  .folder-tab {
+    height: 800px;
+    font-size: 12px;
+  }
+
+  .folder-insert--branches-catalog {
+    top: 68px;
+    right: 12%;
+    width: 150px;
+    height: 78px;
+  }
+
+  .folder-insert--catalog-events {
+    top: 72px;
+    left: 16%;
+    width: 150px;
+    height: 76px;
+  }
+
+  .folder-insert--events-main {
+    top: 76px;
+    right: 1%;
+    width: 145px;
+    height: 72px;
+  }
+
+  .folder-tab--catalog {
+    top: 112px;
+  }
+
+  .folder-tab--catalog .folder-tab__label {
+    width: 150px;
+  }
+
+  .folder-tab--main {
+    top: 146px;
+  }
+
+  .folder-tab--main .folder-tab__label {
+    left: 15%;
+    width: 150px;
+  }
+
+  .folder-tab--events {
+    top: 129px;
+  }
+
+  .folder-tab--events .folder-tab__label {
+    right: 10%;
+    width: 140px;
+  }
+
+  .folder-tab--branches {
+    top: 95px;
+  }
+
+  .folder-tab--branches .folder-tab__label {
+    right: 1.5%;
+    width: 150px;
+  }
+
+  .content {
+    min-height: 0;
+  }
+}

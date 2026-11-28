@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LIBRAR</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <main class="library-screen" id="home">
+      <header class="topbar">
+        <div class="topbar__side topbar__side--left" aria-label="Home and search">
+          <span class="topbar__icon">
+            <img src="img/Home.png" alt="" width="28" height="28">
+          </span>
+          <span class="topbar__icon">
+            <img src="img/Search.png" alt="" width="22" height="22">
+          </span>
+        </div>
+
+        <div class="brand" aria-label="LIBRAR">
+          <img src="img/Logo.png" alt="" width="81" height="82">
+          <span>LIBRAR</span>
+        </div>
+
+        <div class="topbar__side topbar__side--right" aria-label="Favorites and personal cabinet">
+          <span class="topbar__icon">
+            <img src="img/Favorites.png" alt="" width="29" height="27">
+          </span>
+          <span class="topbar__icon topbar__icon--profile">
+            <img src="img/me.png" alt="" width="37" height="37">
+          </span>
+        </div>
+      </header>
+
+      <section class="folders" aria-label="Library sections">
+        <div class="folders__banner" aria-hidden="true"></div>
+
+        <nav class="folder-tabs" aria-label="Library sections">
+          <img class="folder-insert folder-insert--branches-catalog" src="img/paper1.png" alt="" aria-hidden="true">
+          <img class="folder-insert folder-insert--catalog-events" src="img/paper.png" alt="" aria-hidden="true">
+          <img class="folder-insert folder-insert--events-main" src="img/paper1.png" alt="" aria-hidden="true">
+
+          <article class="folder-tab folder-tab--catalog" data-folder="catalog" data-slot="2">
+            <span class="folder-tab__label" role="button" tabindex="0" aria-label="Відкрити вкладку Каталог" aria-pressed="false">
+              <svg viewBox="0 0 240 48" aria-hidden="true" preserveAspectRatio="none">
+                <path d="M 0,48 Q 14,48 18,34 L 24,10 Q 26,0 36,0 L 204,0 Q 214,0 216,10 L 222,34 Q 226,48 240,48 Z"/>
+              </svg>
+              <span class="folder-tab__text">Каталог</span>
+            </span>
+            <div class="folder-tab__content" hidden>
+              <h1>Каталог</h1>
+              <p>Каталог бібліотеки та доступні документи.</p>
+            </div>
+          </article>
+          <article class="folder-tab folder-tab--main is-active" data-folder="main" data-slot="4">
+            <span class="folder-tab__label" role="button" tabindex="0" aria-label="Відкрити вкладку Головна" aria-pressed="true">
+              <svg viewBox="0 0 240 48" aria-hidden="true" preserveAspectRatio="none">
+                <path d="M 0,48 Q 14,48 18,34 L 24,10 Q 26,0 36,0 L 204,0 Q 214,0 216,10 L 222,34 Q 226,48 240,48 Z"/>
+              </svg>
+              <span class="folder-tab__text">Головна</span>
+            </span>
+            <div class="folder-tab__content">
+              <h1>Головна</h1>
+              <p>Ласкаво просимо до бібліотеки LIBRAR.</p>
+            </div>
+          </article>
+          <article class="folder-tab folder-tab--events" data-folder="events" data-slot="3">
+            <span class="folder-tab__label" role="button" tabindex="0" aria-label="Відкрити вкладку Події" aria-pressed="false">
+              <svg viewBox="0 0 240 48" aria-hidden="true" preserveAspectRatio="none">
+                <path d="M 0,48 Q 14,48 18,34 L 24,10 Q 26,0 36,0 L 204,0 Q 214,0 216,10 L 222,34 Q 226,48 240,48 Z"/>
+              </svg>
+              <span class="folder-tab__text">Події</span>
+            </span>
+            <div class="folder-tab__content" hidden>
+              <h1>Події</h1>
+              <p>Найближчі заходи та активності бібліотеки.</p>
+            </div>
+          </article>
+          <article class="folder-tab folder-tab--branches" data-folder="branches" data-slot="1">
+            <span class="folder-tab__label" role="button" tabindex="0" aria-label="Відкрити вкладку Філії та графік" aria-pressed="false">
+              <svg viewBox="0 0 240 48" aria-hidden="true" preserveAspectRatio="none">
+                <path d="M 0,48 Q 14,48 18,34 L 24,10 Q 26,0 36,0 L 204,0 Q 214,0 216,10 L 222,34 Q 226,48 240,48 Z"/>
+              </svg>
+              <span class="folder-tab__text">Філії та графік</span>
+            </span>
+            <div class="folder-tab__content" hidden>
+              <h1>Філії та графік</h1>
+              <p>Адреси філій і графік роботи бібліотеки.</p>
+            </div>
+          </article>
+        </nav>
+      </section>
+
+      <section class="content" aria-label="Main content"></section>
+    </main>
+    <script src="js/script.js"></script>
+  </body>
+</html>
