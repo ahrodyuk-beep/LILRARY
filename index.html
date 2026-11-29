@@ -27,9 +27,9 @@
           <span class="topbar__icon">
             <img src="img/Favorites.png" alt="" width="29" height="27">
           </span>
-          <span class="topbar__icon topbar__icon--profile">
+          <button class="topbar__icon topbar__icon--profile" type="button" aria-label="Особистий кабінет" aria-haspopup="dialog" aria-controls="reader-account-dialog">
             <img src="img/me.png" alt="" width="37" height="37">
-          </span>
+          </button>
         </div>
       </header>
 
@@ -85,7 +85,41 @@
             </span>
             <div class="folder-tab__content" hidden>
               <h1>Філії та графік</h1>
-              <p>Адреси філій і графік роботи бібліотеки.</p>
+              <div class="branch-map" role="group" aria-label="Карта розташування філій у Києві">
+                <span class="branch-map__title">Філії LIBRAR у Києві</span>
+                <button class="map-pin is-selected" type="button" data-branch="1" aria-label="Показати філію 1" aria-pressed="true"></button>
+                <button class="map-pin" type="button" data-branch="2" aria-label="Показати філію 2" aria-pressed="false"></button>
+                <button class="map-pin" type="button" data-branch="3" aria-label="Показати філію 3" aria-pressed="false"></button>
+                <button class="map-pin" type="button" data-branch="4" aria-label="Показати філію 4" aria-pressed="false"></button>
+                <button class="map-pin" type="button" data-branch="5" aria-label="Показати філію 5" aria-pressed="false"></button>
+              </div>
+              <div class="branch-list" aria-label="Адреси та графік роботи">
+                <button class="branch-card is-selected" type="button" data-branch="1" aria-pressed="true">
+                  <span class="branch-card__name">Центральна філія</span>
+                  <span>вул. Хрещатик, 22</span>
+                  <span>Пн–Сб, 09:00–19:00</span>
+                </button>
+                <button class="branch-card" type="button" data-branch="2" aria-pressed="false">
+                  <span class="branch-card__name">Подільська філія</span>
+                  <span>вул. Сагайдачного, 41</span>
+                  <span>Вт–Нд, 10:00–18:00</span>
+                </button>
+                <button class="branch-card" type="button" data-branch="3" aria-pressed="false">
+                  <span class="branch-card__name">Печерська філія</span>
+                  <span>вул. Князів Острозьких, 3</span>
+                  <span>Пн–Пт, 09:00–18:00</span>
+                </button>
+                <button class="branch-card" type="button" data-branch="4" aria-pressed="false">
+                  <span class="branch-card__name">Оболонська філія</span>
+                  <span>просп. Оболонський, 16</span>
+                  <span>Пн–Сб, 10:00–19:00</span>
+                </button>
+                <button class="branch-card" type="button" data-branch="5" aria-pressed="false">
+                  <span class="branch-card__name">Лівобережна філія</span>
+                  <span>вул. Раїси Окіпної, 4</span>
+                  <span>Вт–Нд, 09:00–17:00</span>
+                </button>
+              </div>
             </div>
           </article>
         </nav>
@@ -93,6 +127,75 @@
 
       <section class="content" aria-label="Main content"></section>
     </main>
+    <div class="account-overlay" id="reader-account-dialog" hidden>
+      <section class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="account-dialog-title" tabindex="-1">
+        <button class="account-dialog__close" type="button" aria-label="Закрити особистий кабінет">×</button>
+        <p class="account-dialog__eyebrow">АРХІВ ЧИТАЧІВ LIBRAR</p>
+        <h2 class="account-dialog__title" id="account-dialog-title">Особистий кабінет</h2>
+        <p class="account-message" role="status" aria-live="polite"></p>
+
+        <div class="account-guest">
+          <div class="account-tabs" role="tablist" aria-label="Реєстрація або вхід">
+            <button class="account-tab is-active" id="account-register-tab" type="button" role="tab" aria-selected="true" aria-controls="account-register-panel">Реєстрація</button>
+            <button class="account-tab" id="account-login-tab" type="button" role="tab" aria-selected="false" aria-controls="account-login-panel" tabindex="-1">Вхід</button>
+          </div>
+
+          <form class="account-form" id="account-register-panel" role="tabpanel" aria-labelledby="account-register-tab">
+            <label>
+              <span>Ім'я</span>
+              <input name="name" type="text" autocomplete="name" required>
+            </label>
+            <label>
+              <span>Номер телефону</span>
+              <input name="phone" type="tel" autocomplete="tel" required>
+            </label>
+            <label>
+              <span>Електронна пошта</span>
+              <input name="email" type="email" autocomplete="email" required>
+            </label>
+            <label>
+              <span>Пароль</span>
+              <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+            </label>
+            <button class="account-submit" type="submit">Створити читацький квиток</button>
+          </form>
+
+          <form class="account-form" id="account-login-panel" role="tabpanel" aria-labelledby="account-login-tab" hidden>
+            <label>
+              <span>Пошта або телефон</span>
+              <input name="identifier" type="text" autocomplete="username" required>
+            </label>
+            <label>
+              <span>Пароль</span>
+              <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button class="account-submit" type="submit">Увійти</button>
+          </form>
+        </div>
+
+        <div class="account-profile" hidden>
+          <article class="reader-ticket" aria-label="Читацький квиток">
+            <div class="reader-ticket__top">
+              <span>МІСЬКА БІБЛІОТЕКА</span>
+              <span class="reader-ticket__status">Активний</span>
+            </div>
+            <p class="reader-ticket__caption">ЧИТАЦЬКИЙ КВИТОК</p>
+            <h3 class="reader-ticket__brand">LIBRAR</h3>
+            <p class="reader-ticket__number" data-account-field="ticketNumber"></p>
+            <div class="reader-ticket__details">
+              <p><span>Читач</span><strong data-account-field="name"></strong></p>
+              <p><span>Телефон</span><strong data-account-field="phone"></strong></p>
+              <p><span>Електронна пошта</span><strong data-account-field="email"></strong></p>
+            </div>
+          </article>
+          <section class="account-profile__details" aria-labelledby="account-profile-heading">
+            <h3 id="account-profile-heading">Дані профілю</h3>
+            <p>Ваш читацький профіль збережено на цьому пристрої.</p>
+            <button class="account-logout" type="button">Вийти з акаунта</button>
+          </section>
+        </div>
+      </section>
+    </div>
     <script src="js/script.js"></script>
   </body>
 </html>
