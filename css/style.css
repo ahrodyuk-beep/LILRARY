@@ -37,7 +37,7 @@ img {
   position: relative;
   width: 100%;
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: clip;
   background: var(--primary);
 }
 
@@ -48,7 +48,7 @@ img {
   height: var(--topbar-height);
   grid-template-columns: 160px minmax(0, 1fr) 160px;
   align-items: center;
-  background: #382142;
+  background: var(--primary);
   border-bottom: 1px solid rgba(114, 93, 124, 0.42);
   box-shadow: 0 5px 12px rgba(18, 8, 25, 0.16);
 }
@@ -79,6 +79,13 @@ img {
   opacity: 1;
 }
 
+button.topbar__icon {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .topbar__icon:not(.topbar__icon--profile) img {
   width: 21px;
   height: 21px;
@@ -95,6 +102,40 @@ img {
   border: 0;
   background: transparent;
   cursor: pointer;
+}
+
+.topbar__icon--favorites {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.topbar__icon--favorites img {
+  width: 29px;
+  height: 27px;
+  object-fit: contain;
+}
+
+.favorites-count {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  display: grid;
+  min-width: 17px;
+  height: 17px;
+  place-items: center;
+  padding: 0 4px;
+  border: 1px solid #382142;
+  border-radius: 12px;
+  background: #78805a;
+  color: #fff;
+  font: 10px/1 Arial, sans-serif;
+}
+
+.favorites-count[hidden] {
+  display: none;
 }
 
 .topbar__icon--profile img {
@@ -127,7 +168,8 @@ img {
 .folders {
   position: relative;
   z-index: 10;
-  height: 800px;
+  height: auto;
+  min-height: calc(100vh - var(--topbar-height));
   margin-top: 0;
   overflow: visible;
 }
@@ -145,10 +187,11 @@ img {
 }
 
 .folder-tabs {
-  position: absolute;
+  position: relative;
+  display: flow-root;
   z-index: 5;
-  inset: 0;
-  height: 800px;
+  height: auto;
+  min-height: calc(100vh - var(--topbar-height));
 }
 
 .folder-insert {
@@ -182,11 +225,10 @@ img {
   position: absolute;
   right: 0;
   left: 0;
-  height: 800px;
   overflow: visible;
   border-top-left-radius: 16px;
   border-top-right-radius: 16px;
-  filter: drop-shadow(0 -3px 6px rgba(15, 7, 20, 0.38));
+  filter: drop-shadow(0 -3px 5px rgba(15, 7, 20, 0.28));
   transition: top 0.35s ease, transform 0.25s ease;
   font-family: "Kelly Slab", Georgia, serif;
   font-size: 15px;
@@ -194,6 +236,25 @@ img {
   color: #b1a5b7;
   white-space: nowrap;
   text-shadow: 0 1px 1px rgba(32, 18, 38, 0.12);
+}
+
+.folder-tab:not(.is-active) {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 55px;
+}
+
+.folder-tab.is-active {
+  position: relative;
+  top: auto;
+  right: auto;
+  left: auto;
+  width: 100%;
+  height: auto;
+  z-index: 40;
+  min-height: calc(100vh - var(--topbar-height) - 146px);
+  margin: 146px 0 0;
 }
 
 .folder-tab__label {
@@ -260,6 +321,9 @@ img {
   top: 64px;
   right: 24px;
   left: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 48px 60px;
   z-index: 2;
   color: #b1a5b7;
   opacity: 1;
@@ -269,6 +333,205 @@ img {
 
 .folder-tab__content[hidden] {
   display: none;
+}
+
+.folder-tab.is-active .folder-tab__content {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  margin: 64px auto 24px;
+}
+
+.folder-tab--catalog .folder-tab__content {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  margin: 64px auto 24px;
+  overflow: visible;
+}
+
+.catalog-filters {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 10px;
+}
+
+.catalog-search {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.catalog-branch-filter {
+  display: block;
+  flex: 0 1 270px;
+  min-width: 210px;
+}
+
+.catalog-search__input,
+.catalog-branch-filter__select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid rgba(177, 165, 183, 0.35);
+  border-radius: 12px;
+  outline: none;
+  background: #382142;
+  color: #b1a5b7;
+  font: inherit;
+}
+
+.catalog-branch-filter__select {
+  cursor: pointer;
+}
+
+.catalog-branch-filter__select option {
+  background: #382142;
+  color: #b1a5b7;
+}
+
+.catalog-search__input::placeholder {
+  color: rgba(177, 165, 183, 0.78);
+}
+
+.catalog-search__input:focus-visible,
+.catalog-branch-filter__select:focus-visible {
+  border-color: #b1a5b7;
+  box-shadow: 0 0 0 3px rgba(177, 165, 183, 0.2);
+}
+
+.catalog-status {
+  min-height: 0;
+  margin: 0 0 12px !important;
+  color: #d7cedb !important;
+  font-size: 13px;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.catalog-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(177, 165, 183, 0.2);
+  border-radius: 12px;
+  background: rgba(177, 165, 183, 0.08);
+}
+
+.book-cover {
+  position: relative;
+  display: flex;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 6px 10px 10px 6px;
+  box-shadow: inset 7px 0 10px rgba(0, 0, 0, 0.18), 0 5px 12px rgba(12, 5, 16, 0.28);
+  color: #fff;
+}
+
+.book-cover::after {
+  position: absolute;
+  inset: 0;
+  border-left: 3px solid rgba(255, 255, 255, 0.28);
+  content: "";
+  pointer-events: none;
+}
+
+.book-cover__title {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  font-size: clamp(14px, 2vw, 21px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.catalog-card__details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 10px;
+}
+
+.catalog-card__title {
+  margin: 0;
+  color: #f0eaf2;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.catalog-card__author {
+  min-height: 2.4em;
+  color: #c9bccf;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.catalog-card__availability {
+  margin-top: auto;
+  color: #d7cedb;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.catalog-card__availability.is-available {
+  color: #cad6a0;
+}
+
+.catalog-card__availability.is-reserved {
+  color: #dfc5a5;
+}
+
+.catalog-card__availability.is-unavailable {
+  color: #d9bec7;
+}
+
+.catalog-card__actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 10px;
+}
+
+.book-favorite {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(177, 165, 183, 0.45);
+  border-radius: 50%;
+  background: transparent;
+  color: #b1a5b7;
+  font-size: 21px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.book-favorite:hover {
+  transform: scale(1.08);
+}
+
+.book-favorite.is-favorite {
+  border-color: #78805a;
+  background: #78805a;
+  color: #fff;
 }
 
 .folder-tab__content h1 {
@@ -288,7 +551,7 @@ img {
 .folder-tab--catalog {
   z-index: 20;
   top: 112px;
-  background: #382142;
+  background: var(--primary);
 }
 
 .folder-tab--catalog .folder-tab__label {
@@ -297,7 +560,7 @@ img {
 }
 
 .folder-tab--catalog .folder-tab__label path {
-  fill: #382142;
+  fill: var(--primary);
 }
 
 .folder-tab--main {
@@ -491,10 +754,7 @@ img {
 }
 
 .content {
-  position: relative;
-  z-index: 60;
-  min-height: 0;
-  background: var(--primary);
+  display: none;
 }
 
 @media (max-width: 768px) {
@@ -536,7 +796,8 @@ img {
   }
 
   .folders {
-    height: 800px;
+    height: auto;
+    min-height: calc(100vh - var(--topbar-height));
   }
 
   .folders__banner {
@@ -544,13 +805,13 @@ img {
   }
 
   .folder-tabs {
-    height: 800px;
+    height: auto;
+    min-height: calc(100vh - var(--topbar-height));
     pointer-events: none;
   }
 
   .folder-tab {
     font-size: 13px;
-    height: 800px;
     background: transparent;
     filter: none;
     pointer-events: none;
@@ -562,7 +823,9 @@ img {
     right: 0;
     left: 0;
     display: none;
-    height: 800px;
+    top: 0;
+    bottom: 0;
+    height: auto;
     border-top-left-radius: 16px;
     border-top-right-radius: 16px;
     pointer-events: none;
@@ -572,14 +835,36 @@ img {
     display: block;
   }
 
+  .folder-tab.is-active {
+    min-height: calc(100vh - var(--topbar-height) - 196px);
+    margin-top: 196px;
+  }
+
+  .folder-tab.is-active::before {
+    top: -72px;
+    bottom: 0;
+    height: auto;
+  }
+
   .folder-tab__label {
-    top: 0;
+    top: -45px;
     z-index: 5;
+    width: 24%;
     pointer-events: auto;
+  }
+
+  .folder-tab.is-active .folder-tab__label {
+    top: -121px;
+  }
+
+  .folder-tab__text {
+    font-size: 11px;
+    white-space: nowrap;
   }
 
   .folder-tab__content {
     pointer-events: auto;
+    padding: 18px 16px;
   }
 
   .folder-insert {
@@ -592,17 +877,17 @@ img {
   }
 
   .folder-tab--catalog .folder-tab__label {
-    left: 2%;
-    width: 47%;
+    left: 1%;
+    width: 24%;
   }
 
   .folder-tab--catalog::before {
-    top: 88px;
-    background: #382142;
+    background: var(--primary);
   }
 
   .folder-tab--catalog .folder-tab__content {
-    top: 88px;
+    top: auto;
+    margin-top: 88px;
   }
 
   .folder-tab--main {
@@ -611,8 +896,8 @@ img {
   }
 
   .folder-tab--main .folder-tab__label {
-    left: 2%;
-    width: 47%;
+    left: 25.5%;
+    width: 24%;
   }
 
   .folder-tab--main::before {
@@ -630,8 +915,9 @@ img {
   }
 
   .folder-tab--events .folder-tab__label {
-    right: 2%;
-    width: 47%;
+    right: auto;
+    left: 50%;
+    width: 24%;
   }
 
   .folder-tab--events::before {
@@ -649,8 +935,9 @@ img {
   }
 
   .folder-tab--branches .folder-tab__label {
-    right: 2%;
-    width: 47%;
+    right: auto;
+    left: 74.5%;
+    width: 24%;
   }
 
   .folder-tab--branches::before {
@@ -664,6 +951,10 @@ img {
 
   .folder-tab__content {
     padding: 16px 14px;
+  }
+
+  .folder-tab.is-active .folder-tab__content {
+    margin-top: 12px;
   }
 
   .folder-tab--branches .folder-tab__content:not([hidden]) {
@@ -694,7 +985,8 @@ img {
   }
 
   .folders {
-    height: 800px;
+    height: auto;
+    min-height: calc(100vh - var(--topbar-height));
   }
 
   .folders__banner {
@@ -702,11 +994,11 @@ img {
   }
 
   .folder-tabs {
-    height: 800px;
+    height: auto;
+    min-height: calc(100vh - var(--topbar-height));
   }
 
   .folder-tab {
-    height: 800px;
     font-size: 12px;
   }
 
@@ -960,6 +1252,40 @@ img {
   background: rgba(255, 255, 255, 0.25);
 }
 
+.account-reservations {
+  grid-column: 1 / -1;
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.account-reservations h3 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.account-reservations__list {
+  display: grid;
+  gap: 10px;
+}
+
+.account-reservations__empty,
+.account-reservation {
+  margin: 0;
+  padding: 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.3);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.account-reservation strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
 .account-profile__details h3 {
   margin: 0 0 8px;
   font-size: 19px;
@@ -982,6 +1308,121 @@ img {
   background: #505b45;
 }
 
+.favorites-dialog {
+  width: min(100%, 840px);
+}
+
+.favorites-list {
+  display: grid;
+  gap: 12px;
+}
+
+.favorites-empty {
+  margin: 0;
+  padding: 18px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.favorites-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.favorites-item__info {
+  display: grid;
+  gap: 4px;
+  color: #382142;
+}
+
+.favorites-item__info strong {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.favorites-item__info span {
+  font-size: 13px;
+}
+
+.favorites-reserve,
+.favorites-remove,
+.reservation-back {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.favorites-reserve {
+  background: #382142;
+  color: #f0eaf2;
+}
+
+.favorites-reserve:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.favorites-remove,
+.reservation-back {
+  background: rgba(56, 33, 66, 0.12);
+  color: #382142;
+}
+
+.favorites-message,
+.reservation-message {
+  min-height: 0;
+  margin: 0;
+  color: #382142;
+  font-size: 14px;
+}
+
+.reservation-dialog {
+  width: min(100%, 560px);
+}
+
+.reservation-book-title {
+  margin: -8px 0 18px;
+  color: #616e53;
+  font-size: 16px;
+}
+
+.reservation-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid rgba(56, 33, 66, 0.32);
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.64);
+  color: #382142;
+  font: inherit;
+}
+
+.reservation-form select:focus-visible {
+  border-color: #616e53;
+  box-shadow: 0 0 0 3px rgba(97, 110, 83, 0.22);
+}
+
+.reservation-form option:disabled {
+  color: #777;
+}
+
+.reservation-confirmation {
+  margin: 0;
+  padding: 12px;
+  border-radius: 9px;
+  background: rgba(120, 128, 90, 0.24);
+}
+
 @media (max-width: 600px) {
   .account-overlay {
     padding: 12px;
@@ -1001,7 +1442,91 @@ img {
     gap: 16px;
   }
 
+  .favorites-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .favorites-remove {
+    grid-column: 2;
+  }
+
   .reader-ticket {
     padding: 18px;
   }
+}
+
+@media (max-width: 1024px) {
+  .folder-tab__content {
+    padding: 24px 28px;
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .folder-tab__content {
+    padding: 18px 16px;
+  }
+
+  .catalog-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .catalog-branch-filter {
+    flex-basis: auto;
+    min-width: 0;
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .folder-tab--catalog .folder-tab__content {
+    top: auto;
+    bottom: auto;
+    margin-top: 88px;
+  }
+
+  .catalog-grid {
+    gap: 10px;
+  }
+
+  .catalog-card {
+    padding: 10px;
+  }
+
+  .favorites-item {
+    gap: 8px;
+    padding: 11px;
+  }
+
+  .favorites-reserve,
+  .favorites-remove {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .folder-tab__text {
+    font-size: 10px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
 }

@@ -10,12 +10,12 @@
     <main class="library-screen" id="home">
       <header class="topbar">
         <div class="topbar__side topbar__side--left" aria-label="Home and search">
-          <span class="topbar__icon">
+          <button class="topbar__icon topbar__icon--home" type="button" aria-label="На головну">
             <img src="img/Home.png" alt="" width="28" height="28">
-          </span>
-          <span class="topbar__icon">
+          </button>
+          <button class="topbar__icon topbar__icon--search" type="button" aria-label="Пошук у каталозі">
             <img src="img/Search.png" alt="" width="22" height="22">
-          </span>
+          </button>
         </div>
 
         <div class="brand" aria-label="LIBRAR">
@@ -24,9 +24,10 @@
         </div>
 
         <div class="topbar__side topbar__side--right" aria-label="Favorites and personal cabinet">
-          <span class="topbar__icon">
+          <button class="topbar__icon topbar__icon--favorites" type="button" aria-label="Обране" aria-haspopup="dialog" aria-controls="favorites-dialog">
             <img src="img/Favorites.png" alt="" width="29" height="27">
-          </span>
+            <span class="favorites-count" aria-live="polite" hidden></span>
+          </button>
           <button class="topbar__icon topbar__icon--profile" type="button" aria-label="Особистий кабінет" aria-haspopup="dialog" aria-controls="reader-account-dialog">
             <img src="img/me.png" alt="" width="37" height="37">
           </button>
@@ -49,7 +50,26 @@
             </span>
             <div class="folder-tab__content" hidden>
               <h1>Каталог</h1>
-              <p>Каталог бібліотеки та доступні документи.</p>
+              <p>Знайдіть наступну книгу для читання та перевірте її наявність у філіях.</p>
+              <div class="catalog-filters">
+                <label class="catalog-search">
+                  <span class="visually-hidden">Пошук за назвою чи автором</span>
+                  <input class="catalog-search__input" type="search" placeholder="Назва книги або автор" autocomplete="off">
+                </label>
+                <label class="catalog-branch-filter">
+                  <span class="visually-hidden">Фільтр за філією</span>
+                  <select class="catalog-branch-filter__select" id="catalog-branch-filter">
+                    <option value="all">Усі філії</option>
+                    <option value="1">Центральна філія</option>
+                    <option value="2">Подільська філія</option>
+                    <option value="3">Печерська філія</option>
+                    <option value="4">Оболонська філія</option>
+                    <option value="5">Лівобережна філія</option>
+                  </select>
+                </label>
+              </div>
+              <p class="catalog-status" role="status" aria-live="polite"></p>
+              <div class="catalog-grid" aria-label="Книги каталогу"></div>
             </div>
           </article>
           <article class="folder-tab folder-tab--main is-active" data-folder="main" data-slot="4">
@@ -193,7 +213,45 @@
             <p>Ваш читацький профіль збережено на цьому пристрої.</p>
             <button class="account-logout" type="button">Вийти з акаунта</button>
           </section>
+          <section class="account-reservations" aria-labelledby="account-reservations-heading">
+            <h3 id="account-reservations-heading">Мої активні бронювання</h3>
+            <div class="account-reservations__list"></div>
+          </section>
         </div>
+      </section>
+    </div>
+    <div class="account-overlay favorites-overlay" hidden>
+      <section class="account-dialog favorites-dialog" id="favorites-dialog" role="dialog" aria-modal="true" aria-labelledby="favorites-heading" tabindex="-1">
+        <button class="account-dialog__close favorites-dialog__close" type="button" aria-label="Закрити обране">×</button>
+        <p class="account-dialog__eyebrow">ВАША КОЛЕКЦІЯ</p>
+        <h2 class="account-dialog__title" id="favorites-heading">Обране</h2>
+        <p class="favorites-message" role="status" aria-live="polite"></p>
+        <div class="favorites-list"></div>
+      </section>
+    </div>
+    <div class="account-overlay reservation-overlay" hidden>
+      <section class="account-dialog reservation-dialog" role="dialog" aria-modal="true" aria-labelledby="reservation-heading" tabindex="-1">
+        <button class="account-dialog__close reservation-dialog__close" type="button" aria-label="Закрити бронювання">×</button>
+        <p class="account-dialog__eyebrow">БРОНЮВАННЯ КНИГИ</p>
+        <h2 class="account-dialog__title" id="reservation-heading">Оберіть філію та час</h2>
+        <p class="reservation-book-title"></p>
+        <form class="account-form reservation-form">
+          <input type="hidden" name="bookId">
+          <label>
+            <span>Філія та наявність</span>
+            <select name="branchId" required></select>
+          </label>
+          <label>
+            <span>Дата візиту</span>
+            <input name="visitDate" type="date" required>
+          </label>
+          <label>
+            <span>Час візиту</span>
+            <input name="visitTime" type="time" required>
+          </label>
+          <p class="reservation-message" role="status" aria-live="polite"></p>
+          <button class="account-submit" type="submit">Підтвердити бронювання</button>
+        </form>
       </section>
     </div>
     <script src="js/script.js"></script>
